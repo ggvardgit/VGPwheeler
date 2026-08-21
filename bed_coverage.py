@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 
-# Get total genome size from --genome-size, or by summing contig lengths in the .fai
+# Determine the total genome size either from --genome-size or by summing contig lengths in a .fai file.
 def genome_size(fai=None, size=None):
     if size is not None:
         return size
@@ -23,7 +23,7 @@ def genome_size(fai=None, size=None):
     return total
 
 
-# Copy only real BED data rows into outfile (skip blanks, # comments, and a named header)
+# Copy only real BED data rows into outfile while skipping blanks, comment lines, and an optional named header.
 def skip_header(infile, outfile):
     first = True
     for line in infile:
@@ -41,7 +41,7 @@ def skip_header(infile, outfile):
         outfile.write(line if line.endswith("\n") else line + "\n")
 
 
-# Merged coverage in bp: sort | bedtools merge | sum(end - start)
+# Calculate merged BED coverage in base pairs by sorting intervals, merging overlaps, and summing interval lengths.
 def merged_bases(bed):
     # Write a header-stripped temp BED for bedtools
     with tempfile.NamedTemporaryFile("w", delete=False, suffix=".bed") as tmp:
@@ -80,7 +80,7 @@ def merged_bases(bed):
     return total
 
 
-# Count feature rows in a BED (same header rules as skip_header)
+# Count BED feature rows using the same blank-line, comment-line, and optional-header rules as skip_header().
 def count_features(bed):
     n = 0
     with open(bed) as f:
@@ -100,30 +100,37 @@ def count_features(bed):
     return n
 
 
+# Run the command-line workflow: validate inputs, compute coverage values, and print the final reports.
 def main():
-    # Parse command-line arguments
+    # Set up the command-line parser and define all supported inputs.
     ap = argparse.ArgumentParser()
     ap.add_argument("beds", nargs="+", help="BED files")
+
+    # Require exactly one way to provide the genome size.
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--fai", help=".fai index")
     g.add_argument("--genome-size", type=int)
+
+    # Add optional reporting controls before parsing the user-provided arguments.
     ap.add_argument("--intersection", help="precomputed intersection BED")
     ap.add_argument("--decimals", type=int, default=2)
     args = ap.parse_args()
 
-    # Check that all input files exist
+    # Confirm that every requested BED path exists before starting any coverage calculations.
     for b in args.beds:
         if not os.path.isfile(b):
             sys.exit("missing BED: " + b)
+
+    # Confirm that the optional intersection BED exists when the user provides one.
     if args.intersection and not os.path.isfile(args.intersection):
         sys.exit("missing intersection: " + args.intersection)
 
-    # Resolve genome size and print it
+    # Resolve the genome size once so all percentage calculations use the same denominator.
     gsize = genome_size(args.fai, args.genome_size)
     print("genome size:", f"{gsize:,}", "bp")
     print()
 
-    # For each input BED: count features and get merged coverage
+    # Build one result row per input BED with feature counts and merged coverage in base pairs.
     results = []  # (name, n_features, merged_bp)
     for bed in args.beds:
         print("working on", bed, "...", flush=True)
@@ -131,7 +138,7 @@ def main():
         bp = merged_bases(bed)
         results.append((os.path.basename(bed), n, bp))
 
-    # Optional: same stats for a precomputed intersection BED
+    # If an intersection BED is supplied, calculate its feature count and merged coverage too.
     inter = None
     if args.intersection:
         print("working on intersection", args.intersection, "...", flush=True)
@@ -139,20 +146,24 @@ def main():
         bp = merged_bases(args.intersection)
         inter = (os.path.basename(args.intersection), n, bp)
 
-    # Print summary table: features, merged_bp, % of genome
+    # Print the summary table header for feature counts, merged bases, and genome coverage percentage.
     print()
     print(f"{'file':<50} {'features':>12} {'merged_bp':>14} {'%_genome':>10}")
     print("-" * 90)
+
+    # Print one formatted summary row for each input BED.
     for name, n, bp in results:
         pct = (bp / gsize) * 100
         print(f"{name:<50} {n:>12,} {bp:>14,} {pct:>10.{args.decimals}f}")
+
+    # Add the intersection BED to the table when those statistics were calculated.
     if inter:
         name, n, bp = inter
         pct = (bp / gsize) * 100
         label = name + " [intersection]"
         print(f"{label:<50} {n:>12,} {bp:>14,} {pct:>10.{args.decimals}f}")
 
-    # Print intersection as a percent of each input BED's coverage
+    # Report how much of each input BED's merged coverage is represented by the intersection.
     if inter:
         print()
         print("intersection as % of each input:")

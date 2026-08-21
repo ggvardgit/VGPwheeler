@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Session genome="/Users/vardhan/Desktop/TE Internship Wheeler Lab/Black Gobi/Black_Gobi/ncbi_dataset/data/GCA_951799975.1/GCA_951799975.1_fGobNig1.1_genomic.fna" locus="All" version="8">
+    <Resources>
+        <Resource path="/Users/vardhan/Downloads/GCA_951799975.1.repeatModeler.bed" type="bed"/>
+    </Resources>
+    <Panel height="879" name="FeaturePanel" width="1903">
+        <Track attributeKey="Reference sequence" clazz="org.broad.igv.track.SequenceTrack" fontSize="10" id="Reference sequence" name="Reference sequence" sequenceTranslationStrandValue="+" shouldShowTranslation="true" visible="true"/>
+        <Track attributeKey="GCA_951799975.1.repeatModeler.bed" clazz="org.broad.igv.track.FeatureTrack" colorScale="ContinuousColorScale;0.0;3971.0;255,255,255;0,0,178" fontSize="10" groupByStrand="false" id="/Users/vardhan/Downloads/GCA_951799975.1.repeatModeler.bed" name="GCA_951799975.1.repeatModeler.bed" visible="true"/>
+    </Panel>
+    <PanelLayout dividerFractions="0.006741573033707865"/>
+    <HiddenAttributes>
+        <Attribute name="DATA FILE"/>
+        <Attribute name="DATA TYPE"/>
+        <Attribute name="NAME"/>
+    </HiddenAttributes>
+</Session>

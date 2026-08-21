@@ -1,0 +1,218 @@
+INFO [May 12,2026 16:37] [Main] Startup  IGV Version 2.19.7 10/25/2025 10:32 PM
+INFO [May 12,2026 16:37] [Main] Java 21.0.5 (build 21.0.5+11-LTS) 2024-10-15
+INFO [May 12,2026 16:37] [Main] Java Vendor: Eclipse Adoptium https://adoptium.net/
+INFO [May 12,2026 16:37] [Main] JVM: OpenJDK 64-Bit Server VM Temurin-21.0.5+11   
+INFO [May 12,2026 16:37] [Main] OS: Mac OS X 26.4.1 aarch64
+INFO [May 12,2026 16:37] [Main] IGV Directory: /Users/vardhan/igv
+INFO [May 12,2026 16:37] [OAuthUtils] Loading Google oAuth properties
+INFO [May 12,2026 16:37] [CommandListener] Listening on port 60151
+INFO [May 12,2026 16:37] [GenomeManager] Loading genome: https://raw.githubusercontent.com/igvteam/igv-genomes/refs/heads/main/json/hg38.json
+INFO [May 12,2026 16:37] [TrackLoader] Loading resource:  https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz
+WARNING [May 12,2026 16:37] [HttpUtils] Connection to https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz.tbi failed, retrying with backup host
+SEVERE [May 12,2026 16:37] [HttpUtils] Retry failed
+SEVERE [May 12,2026 16:37] [HttpUtils] java.io.FileNotFoundException: File not found: https://genome-browser.s3.us-east-1.amazonaws.com/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz.tbi
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:860)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:897)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:658)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnectionHeadOrGet(HttpUtils.java:436)
+	at org.igv/org.broad.igv.util.HttpUtils.resourceAvailable(HttpUtils.java:396)
+	at org.igv/org.broad.igv.util.FileUtils.resourceExists(FileUtils.java:56)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.getFeatureSource(TribbleFeatureSource.java:104)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.getFeatureSource(TribbleFeatureSource.java:76)
+	at org.igv/org.broad.igv.track.TrackLoader.loadTribbleFile(TrackLoader.java:473)
+	at org.igv/org.broad.igv.track.TrackLoader.load(TrackLoader.java:242)
+	at org.igv/org.broad.igv.ui.IGV.load(IGV.java:1277)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.restoreGenomeTracks(GenomeManager.java:258)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.setCurrentGenome(GenomeManager.java:217)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.loadGenome(GenomeManager.java:194)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.loadGenomeById(GenomeManager.java:142)
+	at org.igv/org.broad.igv.ui.IGV$StartupRunnable.run(IGV.java:1981)
+	at org.igv/org.broad.igv.util.LongRunningTask.call(LongRunningTask.java:73)
+	at org.igv/org.broad.igv.util.LongRunningTask.call(LongRunningTask.java:43)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+WARNING [May 12,2026 16:37] [HttpUtils] Connection to https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz.idx failed, retrying with backup host
+SEVERE [May 12,2026 16:37] [HttpUtils] Retry failed
+SEVERE [May 12,2026 16:37] [HttpUtils] java.io.FileNotFoundException: File not found: https://genome-browser.s3.us-east-1.amazonaws.com/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz.idx
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:860)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:897)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:658)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnectionHeadOrGet(HttpUtils.java:436)
+	at org.igv/org.broad.igv.util.HttpUtils.resourceAvailable(HttpUtils.java:396)
+	at org.igv/org.broad.igv.util.stream.IGVUrlHelper.exists(IGVUrlHelper.java:85)
+	at htsjdk@4.3.0-module/htsjdk.tribble.util.ParsingUtils.resourceExists(ParsingUtils.java:421)
+	at htsjdk@4.3.0-module/htsjdk.tribble.TribbleIndexedFeatureReader.loadIndex(TribbleIndexedFeatureReader.java:164)
+	at htsjdk@4.3.0-module/htsjdk.tribble.TribbleIndexedFeatureReader.hasIndex(TribbleIndexedFeatureReader.java:230)
+	at htsjdk@4.3.0-module/htsjdk.tribble.TribbleIndexedFeatureReader.getSequenceNames(TribbleIndexedFeatureReader.java:223)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.<init>(TribbleFeatureSource.java:181)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource$NonIndexedFeatureSource.<init>(TribbleFeatureSource.java:326)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.getFeatureSource(TribbleFeatureSource.java:138)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.getFeatureSource(TribbleFeatureSource.java:76)
+	at org.igv/org.broad.igv.track.TrackLoader.loadTribbleFile(TrackLoader.java:473)
+	at org.igv/org.broad.igv.track.TrackLoader.load(TrackLoader.java:242)
+	at org.igv/org.broad.igv.ui.IGV.load(IGV.java:1277)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.restoreGenomeTracks(GenomeManager.java:258)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.setCurrentGenome(GenomeManager.java:217)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.loadGenome(GenomeManager.java:194)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.loadGenomeById(GenomeManager.java:142)
+	at org.igv/org.broad.igv.ui.IGV$StartupRunnable.run(IGV.java:1981)
+	at org.igv/org.broad.igv.util.LongRunningTask.call(LongRunningTask.java:73)
+	at org.igv/org.broad.igv.util.LongRunningTask.call(LongRunningTask.java:43)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+WARNING [May 12,2026 16:37] [HttpUtils] Connection to https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz.idx.gz failed, retrying with backup host
+SEVERE [May 12,2026 16:37] [HttpUtils] Retry failed
+SEVERE [May 12,2026 16:37] [HttpUtils] java.io.FileNotFoundException: File not found: https://genome-browser.s3.us-east-1.amazonaws.com/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz.idx.gz
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:860)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:897)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:658)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnectionHeadOrGet(HttpUtils.java:436)
+	at org.igv/org.broad.igv.util.HttpUtils.resourceAvailable(HttpUtils.java:396)
+	at org.igv/org.broad.igv.util.stream.IGVUrlHelper.exists(IGVUrlHelper.java:85)
+	at htsjdk@4.3.0-module/htsjdk.tribble.util.ParsingUtils.resourceExists(ParsingUtils.java:421)
+	at htsjdk@4.3.0-module/htsjdk.tribble.TribbleIndexedFeatureReader.loadIndex(TribbleIndexedFeatureReader.java:169)
+	at htsjdk@4.3.0-module/htsjdk.tribble.TribbleIndexedFeatureReader.hasIndex(TribbleIndexedFeatureReader.java:230)
+	at htsjdk@4.3.0-module/htsjdk.tribble.TribbleIndexedFeatureReader.getSequenceNames(TribbleIndexedFeatureReader.java:223)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.<init>(TribbleFeatureSource.java:181)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource$NonIndexedFeatureSource.<init>(TribbleFeatureSource.java:326)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.getFeatureSource(TribbleFeatureSource.java:138)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.getFeatureSource(TribbleFeatureSource.java:76)
+	at org.igv/org.broad.igv.track.TrackLoader.loadTribbleFile(TrackLoader.java:473)
+	at org.igv/org.broad.igv.track.TrackLoader.load(TrackLoader.java:242)
+	at org.igv/org.broad.igv.ui.IGV.load(IGV.java:1277)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.restoreGenomeTracks(GenomeManager.java:258)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.setCurrentGenome(GenomeManager.java:217)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.loadGenome(GenomeManager.java:194)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.loadGenomeById(GenomeManager.java:142)
+	at org.igv/org.broad.igv.ui.IGV$StartupRunnable.run(IGV.java:1981)
+	at org.igv/org.broad.igv.util.LongRunningTask.call(LongRunningTask.java:73)
+	at org.igv/org.broad.igv.util.LongRunningTask.call(LongRunningTask.java:43)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+INFO [May 12,2026 16:53] [GenomeManager] Loading genome: /Users/vardhan/Desktop/TE Internship Wheeler Lab/Black_Gobi/ncbi_dataset/data/GCA_951799975.1/GCA_951799975.1_fGobNig1.1_genomic.fna
+INFO [May 12,2026 16:53] [FastaUtils] Creating index file at /Users/vardhan/Desktop/TE Internship Wheeler Lab/Black_Gobi/ncbi_dataset/data/GCA_951799975.1/GCA_951799975.1_fGobNig1.1_genomic.fna.fai
+INFO [May 12,2026 16:58] [TrackLoader] Loading resource:  /Users/vardhan/Desktop/TE Internship Wheeler Lab/Black_Gobi/ncbi_dataset/data/GCF_951799975.1/genomic.gtf
+INFO [May 12,2026 17:01] [TrackLoader] Loading resource:  /Users/vardhan/Desktop/TE Internship Wheeler Lab/Black Gobi/fGobNig.fa.out.gff3
+INFO [May 26,2026 16:34] [Main] Startup  IGV Version 2.19.7 10/25/2025 10:32 PM
+INFO [May 26,2026 16:34] [Main] Java 21.0.5 (build 21.0.5+11-LTS) 2024-10-15
+INFO [May 26,2026 16:34] [Main] Java Vendor: Eclipse Adoptium https://adoptium.net/
+INFO [May 26,2026 16:34] [Main] JVM: OpenJDK 64-Bit Server VM Temurin-21.0.5+11   
+INFO [May 26,2026 16:34] [Main] OS: Mac OS X 26.4.1 aarch64
+INFO [May 26,2026 16:34] [Main] IGV Directory: /Users/vardhan/igv
+INFO [May 26,2026 16:34] [OAuthUtils] Loading Google oAuth properties
+INFO [May 26,2026 16:34] [CommandListener] Listening on port 60151
+INFO [May 26,2026 16:35] [GenomeManager] Loading genome: https://raw.githubusercontent.com/igvteam/igv-genomes/refs/heads/main/json/hg38.json
+INFO [May 26,2026 16:35] [TrackLoader] Loading resource:  https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz
+WARNING [May 26,2026 16:35] [HttpUtils] Connection to https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz.tbi failed, retrying with backup host
+SEVERE [May 26,2026 16:35] [HttpUtils] Retry failed
+SEVERE [May 26,2026 16:35] [HttpUtils] java.io.FileNotFoundException: File not found: https://genome-browser.s3.us-east-1.amazonaws.com/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz.tbi
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:860)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:897)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:658)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnectionHeadOrGet(HttpUtils.java:436)
+	at org.igv/org.broad.igv.util.HttpUtils.resourceAvailable(HttpUtils.java:396)
+	at org.igv/org.broad.igv.util.FileUtils.resourceExists(FileUtils.java:56)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.getFeatureSource(TribbleFeatureSource.java:104)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.getFeatureSource(TribbleFeatureSource.java:76)
+	at org.igv/org.broad.igv.track.TrackLoader.loadTribbleFile(TrackLoader.java:473)
+	at org.igv/org.broad.igv.track.TrackLoader.load(TrackLoader.java:242)
+	at org.igv/org.broad.igv.ui.IGV.load(IGV.java:1277)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.restoreGenomeTracks(GenomeManager.java:258)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.setCurrentGenome(GenomeManager.java:217)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.loadGenome(GenomeManager.java:194)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.loadGenomeById(GenomeManager.java:142)
+	at org.igv/org.broad.igv.ui.commandbar.GenomeComboBox$GenomeBoxActionListener.lambda$actionPerformed$0(GenomeComboBox.java:97)
+	at org.igv/org.broad.igv.util.LongRunningTask.call(LongRunningTask.java:73)
+	at org.igv/org.broad.igv.util.LongRunningTask.call(LongRunningTask.java:43)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+WARNING [May 26,2026 16:35] [HttpUtils] Connection to https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz.idx failed, retrying with backup host
+SEVERE [May 26,2026 16:35] [HttpUtils] Retry failed
+SEVERE [May 26,2026 16:35] [HttpUtils] java.io.FileNotFoundException: File not found: https://genome-browser.s3.us-east-1.amazonaws.com/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz.idx
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:860)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:897)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:658)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnectionHeadOrGet(HttpUtils.java:436)
+	at org.igv/org.broad.igv.util.HttpUtils.resourceAvailable(HttpUtils.java:396)
+	at org.igv/org.broad.igv.util.stream.IGVUrlHelper.exists(IGVUrlHelper.java:85)
+	at htsjdk@4.3.0-module/htsjdk.tribble.util.ParsingUtils.resourceExists(ParsingUtils.java:421)
+	at htsjdk@4.3.0-module/htsjdk.tribble.TribbleIndexedFeatureReader.loadIndex(TribbleIndexedFeatureReader.java:164)
+	at htsjdk@4.3.0-module/htsjdk.tribble.TribbleIndexedFeatureReader.hasIndex(TribbleIndexedFeatureReader.java:230)
+	at htsjdk@4.3.0-module/htsjdk.tribble.TribbleIndexedFeatureReader.getSequenceNames(TribbleIndexedFeatureReader.java:223)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.<init>(TribbleFeatureSource.java:181)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource$NonIndexedFeatureSource.<init>(TribbleFeatureSource.java:326)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.getFeatureSource(TribbleFeatureSource.java:138)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.getFeatureSource(TribbleFeatureSource.java:76)
+	at org.igv/org.broad.igv.track.TrackLoader.loadTribbleFile(TrackLoader.java:473)
+	at org.igv/org.broad.igv.track.TrackLoader.load(TrackLoader.java:242)
+	at org.igv/org.broad.igv.ui.IGV.load(IGV.java:1277)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.restoreGenomeTracks(GenomeManager.java:258)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.setCurrentGenome(GenomeManager.java:217)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.loadGenome(GenomeManager.java:194)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.loadGenomeById(GenomeManager.java:142)
+	at org.igv/org.broad.igv.ui.commandbar.GenomeComboBox$GenomeBoxActionListener.lambda$actionPerformed$0(GenomeComboBox.java:97)
+	at org.igv/org.broad.igv.util.LongRunningTask.call(LongRunningTask.java:73)
+	at org.igv/org.broad.igv.util.LongRunningTask.call(LongRunningTask.java:43)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+WARNING [May 26,2026 16:35] [HttpUtils] Connection to https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz.idx.gz failed, retrying with backup host
+SEVERE [May 26,2026 16:35] [HttpUtils] Retry failed
+SEVERE [May 26,2026 16:35] [HttpUtils] java.io.FileNotFoundException: File not found: https://genome-browser.s3.us-east-1.amazonaws.com/goldenPath/hg38/database/ncbiRefSeqSelect.txt.gz.idx.gz
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:860)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:897)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnection(HttpUtils.java:658)
+	at org.igv/org.broad.igv.util.HttpUtils.openConnectionHeadOrGet(HttpUtils.java:436)
+	at org.igv/org.broad.igv.util.HttpUtils.resourceAvailable(HttpUtils.java:396)
+	at org.igv/org.broad.igv.util.stream.IGVUrlHelper.exists(IGVUrlHelper.java:85)
+	at htsjdk@4.3.0-module/htsjdk.tribble.util.ParsingUtils.resourceExists(ParsingUtils.java:421)
+	at htsjdk@4.3.0-module/htsjdk.tribble.TribbleIndexedFeatureReader.loadIndex(TribbleIndexedFeatureReader.java:169)
+	at htsjdk@4.3.0-module/htsjdk.tribble.TribbleIndexedFeatureReader.hasIndex(TribbleIndexedFeatureReader.java:230)
+	at htsjdk@4.3.0-module/htsjdk.tribble.TribbleIndexedFeatureReader.getSequenceNames(TribbleIndexedFeatureReader.java:223)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.<init>(TribbleFeatureSource.java:181)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource$NonIndexedFeatureSource.<init>(TribbleFeatureSource.java:326)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.getFeatureSource(TribbleFeatureSource.java:138)
+	at org.igv/org.broad.igv.track.TribbleFeatureSource.getFeatureSource(TribbleFeatureSource.java:76)
+	at org.igv/org.broad.igv.track.TrackLoader.loadTribbleFile(TrackLoader.java:473)
+	at org.igv/org.broad.igv.track.TrackLoader.load(TrackLoader.java:242)
+	at org.igv/org.broad.igv.ui.IGV.load(IGV.java:1277)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.restoreGenomeTracks(GenomeManager.java:258)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.setCurrentGenome(GenomeManager.java:217)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.loadGenome(GenomeManager.java:194)
+	at org.igv/org.broad.igv.feature.genome.GenomeManager.loadGenomeById(GenomeManager.java:142)
+	at org.igv/org.broad.igv.ui.commandbar.GenomeComboBox$GenomeBoxActionListener.lambda$actionPerformed$0(GenomeComboBox.java:97)
+	at org.igv/org.broad.igv.util.LongRunningTask.call(LongRunningTask.java:73)
+	at org.igv/org.broad.igv.util.LongRunningTask.call(LongRunningTask.java:43)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+INFO [May 26,2026 16:37] [GenomeManager] Loading genome: /Users/vardhan/Desktop/TE Internship Wheeler Lab/Black Gobi/Black_Gobi/ncbi_dataset/data/GCA_951799975.1/GCA_951799975.1_fGobNig1.1_genomic.fna
+INFO [May 26,2026 16:39] [TrackLoader] Loading resource:  /Users/vardhan/Desktop/TE Internship Wheeler Lab/Black Gobi/fGobNig.fa.out.gff3
+INFO [May 26,2026 16:50] [TrackLoader] Loading resource:  /Users/vardhan/Desktop/TE Internship Wheeler Lab/Black Gobi/GCA_048771995.1.repeatModeler.gff
+INFO [May 26,2026 16:58] [TrackLoader] Loading resource:  /Users/vardhan/Desktop/TE Internship Wheeler Lab/Black Gobi/GCA_951799975.1.repeatMasker.gff
+INFO [Jun 02,2026 16:22] [Main] Startup  IGV Version 2.19.7 10/25/2025 10:32 PM
+INFO [Jun 02,2026 16:22] [Main] Java 21.0.5 (build 21.0.5+11-LTS) 2024-10-15
+INFO [Jun 02,2026 16:22] [Main] Java Vendor: Eclipse Adoptium https://adoptium.net/
+INFO [Jun 02,2026 16:22] [Main] JVM: OpenJDK 64-Bit Server VM Temurin-21.0.5+11   
+INFO [Jun 02,2026 16:22] [Main] OS: Mac OS X 26.4.1 aarch64
+INFO [Jun 02,2026 16:22] [Main] IGV Directory: /Users/vardhan/igv
+INFO [Jun 02,2026 16:22] [OAuthUtils] Loading Google oAuth properties
+INFO [Jun 02,2026 16:22] [CommandListener] Listening on port 60151
+INFO [Jun 02,2026 16:22] [GenomeManager] Loading genome: /Users/vardhan/Desktop/TE Internship Wheeler Lab/Black Gobi/Black_Gobi/ncbi_dataset/data/GCA_951799975.1/GCA_951799975.1_fGobNig1.1_genomic.fna
+INFO [Jun 02,2026 16:23] [TrackLoader] Loading resource:  /Users/vardhan/Downloads/GCA_951799975.1.repeatModeler.bed
